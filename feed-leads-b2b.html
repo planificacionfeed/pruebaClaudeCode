@@ -1,0 +1,967 @@
+
+<title>FEED — Base de Leads B2B · Buenos Aires 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-900: #0F3D22;
+    --green-700: #1E6B3C;
+    --green-500: #2E8B57;
+    --green-100: #E6F2EC;
+    --green-50:  #F2F8F4;
+    --amber-600: #B45309;
+    --amber-100: #FEF3C7;
+    --terra:     #D4622A;
+    --terra-100: #FDEEE7;
+    --slate-100: #EDF0EC;
+    --slate-400: #7A8878;
+    --slate-600: #4A5548;
+    --ink:       #181C18;
+    --surface:   #FFFFFF;
+    --bg:        #F3F6F1;
+    --border:    #D6DDD2;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+
+  html { font-size: 14px; }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ─────────────────────────────────────────── */
+  .site-header {
+    background: var(--green-900);
+    color: #fff;
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .logo-block { display: flex; align-items: center; gap: 14px; }
+  .logo-mark {
+    width: 38px; height: 38px;
+    background: var(--green-500);
+    border-radius: 9px;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 17px; letter-spacing: -0.5px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+  .logo-text { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+  .logo-sub  { font-size: 11px; color: #a0c4af; letter-spacing: 0.05em; text-transform: uppercase; margin-top: 1px; }
+  .header-meta { font-size: 12px; color: #a0c4af; text-align: right; }
+  .header-meta strong { color: #fff; display: block; font-size: 13px; }
+
+  /* ── KPI STRIP ──────────────────────────────────────── */
+  .kpi-strip {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    padding: 20px 32px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .kpi-card {
+    flex: 1 1 140px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
+  }
+  .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-400); }
+  .kpi-value { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; margin-top: 2px; }
+  .kpi-card.alta  .kpi-value { color: var(--green-700); }
+  .kpi-card.media .kpi-value { color: var(--amber-600); }
+  .kpi-card.baja  .kpi-value { color: var(--slate-400); }
+  .kpi-card.total .kpi-value { color: var(--ink); }
+
+  /* ── TOOLBAR ────────────────────────────────────────── */
+  .toolbar {
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    padding: 16px 32px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .toolbar-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--slate-400); margin-right: 2px; }
+  .filter-btn {
+    font: 500 12px/1 'Inter', system-ui, sans-serif;
+    padding: 6px 14px; border-radius: 99px;
+    border: 1.5px solid var(--border);
+    background: var(--bg); color: var(--slate-600);
+    cursor: pointer; transition: all .15s;
+  }
+  .filter-btn:hover { border-color: var(--green-700); color: var(--green-700); }
+  .filter-btn.active { background: var(--green-700); border-color: var(--green-700); color: #fff; }
+  .search-box {
+    margin-left: auto;
+    font: 13px 'Inter', system-ui, sans-serif;
+    padding: 7px 12px; border-radius: var(--radius-sm);
+    border: 1.5px solid var(--border); background: var(--bg); color: var(--ink);
+    width: 220px;
+    outline: none;
+  }
+  .search-box:focus { border-color: var(--green-700); }
+  .search-box::placeholder { color: var(--slate-400); }
+
+  /* ── TABLE WRAP ─────────────────────────────────────── */
+  .table-wrap {
+    padding: 0 32px 40px;
+    overflow-x: auto;
+  }
+  table {
+    width: 100%; min-width: 1400px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    margin-top: 20px;
+  }
+  thead th {
+    background: var(--green-900);
+    color: #a8c8b4;
+    font-size: 10.5px; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.07em;
+    padding: 12px 14px;
+    text-align: left;
+    white-space: nowrap;
+    position: sticky;
+  }
+  thead th:first-child { color: #fff; }
+  tbody tr { border-top: 1px solid var(--border); }
+  tbody tr:nth-child(even) { background: var(--green-50); }
+  tbody tr:hover { background: var(--green-100); }
+  tbody tr.hidden { display: none; }
+  td {
+    padding: 11px 14px;
+    font-size: 12.5px;
+    vertical-align: top;
+    color: var(--ink);
+  }
+  td.muted { color: var(--slate-400); font-style: italic; }
+  .td-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* ── CHIPS & BADGES ─────────────────────────────────── */
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    font: 700 10.5px/1 'Inter', sans-serif;
+    padding: 3px 9px; border-radius: 99px;
+    white-space: nowrap; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .badge-alta  { background: var(--green-100); color: var(--green-700); }
+  .badge-media { background: var(--amber-100); color: var(--amber-600); }
+  .badge-baja  { background: var(--slate-100); color: var(--slate-600); }
+
+  .chip {
+    display: inline-block;
+    font-size: 10.5px; padding: 2px 8px;
+    border-radius: var(--radius-sm);
+    background: var(--slate-100); color: var(--slate-600);
+    white-space: nowrap; margin: 2px 2px 0 0;
+    font-variant-numeric: tabular-nums;
+  }
+  .chip-opp { background: var(--terra-100); color: var(--terra); }
+
+  .emp-tag { font-weight: 600; color: var(--green-700); }
+
+  a.link-cell {
+    color: var(--green-700); text-decoration: none;
+    font-size: 11.5px; display: block;
+    overflow: hidden; text-overflow: ellipsis;
+    white-space: nowrap; max-width: 160px;
+  }
+  a.link-cell:hover { text-decoration: underline; }
+
+  td.company-name { font-weight: 600; font-size: 13px; min-width: 140px; }
+
+  .signal-text { font-size: 11.5px; max-width: 220px; line-height: 1.45; color: var(--slate-600); }
+  .motivo-text { font-size: 11.5px; max-width: 200px; line-height: 1.45; }
+  .contact-block { font-size: 11.5px; line-height: 1.5; }
+  .contact-name { font-weight: 600; }
+  .contact-role { color: var(--slate-400); font-size: 11px; }
+  .contact-li   { color: var(--green-700); font-size: 11px; }
+
+  .next-step { font-size: 11.5px; max-width: 180px; line-height: 1.4; }
+
+  /* ── FOOTER ─────────────────────────────────────────── */
+  .site-footer {
+    text-align: center;
+    padding: 20px 32px;
+    font-size: 11px; color: var(--slate-400);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  @media (max-width: 600px) {
+    .site-header, .kpi-strip, .toolbar { padding-left: 16px; padding-right: 16px; }
+    .table-wrap { padding: 0 16px 32px; }
+  }
+</style>
+
+<header class="site-header">
+  <div class="logo-block">
+    <div class="logo-mark">F</div>
+    <div>
+      <div class="logo-text">FEED</div>
+      <div class="logo-sub">Soluciones Gastronómicas Corporativas</div>
+    </div>
+  </div>
+  <div class="header-meta">
+    <strong>Base de Leads B2B — Buenos Aires &amp; AMBA</strong>
+    Generado el 24 de junio de 2026 · 35 empresas
+  </div>
+</header>
+
+<div class="kpi-strip">
+  <div class="kpi-card total">
+    <div class="kpi-label">Total empresas</div>
+    <div class="kpi-value" id="kpi-total">35</div>
+  </div>
+  <div class="kpi-card alta">
+    <div class="kpi-label">Prioridad Alta</div>
+    <div class="kpi-value" id="kpi-alta">16</div>
+  </div>
+  <div class="kpi-card media">
+    <div class="kpi-label">Prioridad Media</div>
+    <div class="kpi-value" id="kpi-media">13</div>
+  </div>
+  <div class="kpi-card baja">
+    <div class="kpi-label">Prioridad Baja</div>
+    <div class="kpi-value" id="kpi-baja">6</div>
+  </div>
+</div>
+
+<div class="toolbar">
+  <span class="toolbar-label">Filtrar:</span>
+  <button class="filter-btn active" data-filter="all">Todas</button>
+  <button class="filter-btn" data-filter="alta">Alta</button>
+  <button class="filter-btn" data-filter="media">Media</button>
+  <button class="filter-btn" data-filter="baja">Baja</button>
+  <input class="search-box" type="search" placeholder="Buscar empresa, industria…" id="searchBox">
+</div>
+
+<div class="table-wrap">
+<table id="leadsTable">
+<thead>
+  <tr>
+    <th>#</th>
+    <th>Empresa</th>
+    <th>Web</th>
+    <th>Industria</th>
+    <th>Ubicación AMBA</th>
+    <th>Empleados est.</th>
+    <th>Tipo oficina</th>
+    <th>Motivo target FEED</th>
+    <th>Señales beneficios</th>
+    <th>Oportunidad FEED</th>
+    <th>Prioridad</th>
+    <th>Contacto 1</th>
+    <th>Contacto 2</th>
+    <th>Fuente</th>
+    <th>Próximo paso</th>
+  </tr>
+</thead>
+<tbody>
+
+<!-- ───────── ALTA PRIORIDAD ───────── -->
+
+<tr data-priority="alta" data-text="mercado libre ecommerce fintech">
+  <td class="td-num muted">01</td>
+  <td class="company-name">Mercado Libre</td>
+  <td><a class="link-cell" href="https://www.mercadolibre.com.ar" target="_blank">mercadolibre.com.ar</a><a class="link-cell" href="https://ar.linkedin.com/company/mercadolibre" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">E-commerce</span><span class="chip">Fintech</span></td>
+  <td>CABA (Sarmiento 2347)</td>
+  <td><span class="emp-tag">15,000+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Mayor empleador tech de LatAm con HQ en Buenos Aires. Cultura de beneficios premium. Campus propio en construcción.</td>
+  <td class="signal-text">Página de beneficios pública: almuerzo subsidiado, snacks ilimitados, wellness, gym. Área People muy activa en LinkedIn.</td>
+  <td><span class="chip chip-opp">Comedor</span><span class="chip chip-opp">Vending</span><span class="chip chip-opp">Coffee</span></td>
+  <td><span class="badge badge-alta">Alta</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Head of People / Workplace</span><span class="contact-li">Buscar en LinkedIn: "Workplace Mercado Libre"</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Facilities Manager</span><span class="contact-li">No encontrado</span></td>
+  <td>LinkedIn, web oficial, Glassdoor</td>
+  <td class="next-step">Identificar Workplace Experience Lead en LinkedIn. Solicitar contacto vía referido o InMail directo.</td>
+</tr>
+
+<tr data-priority="alta" data-text="globant tecnologia consultora">
+  <td class="td-num muted">02</td>
+  <td class="company-name">Globant</td>
+  <td><a class="link-cell" href="https://www.globant.com" target="_blank">globant.com</a><a class="link-cell" href="https://ar.linkedin.com/company/globant" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Tecnología</span><span class="chip">Consultoría IT</span></td>
+  <td>CABA (Juana Manso 999, Puerto Madero)</td>
+  <td><span class="emp-tag">27,000+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">HQ global en Buenos Aires. Oficinas premium en Puerto Madero y microcentro. Cultura de employer branding muy desarrollada.</td>
+  <td class="signal-text">Beneficios publicados incluyen espacios de descanso con snacks, eventos internos de food, certificación GPTW. "Happiness" como pilar cultural.</td>
+  <td><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Vending</span><span class="chip chip-opp">Catering</span></td>
+  <td><span class="badge badge-alta">Alta</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">People Experience Manager</span><span class="contact-li">Buscar "People Globant Buenos Aires"</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Office Manager / Facilities</span><span class="contact-li">No encontrado</span></td>
+  <td>LinkedIn, Glassdoor, web oficial</td>
+  <td class="next-step">Contactar People Experience Manager. Globant es referente GPTW: pitch enfocado en employee happiness.</td>
+</tr>
+
+<tr data-priority="alta" data-text="banco santander banca financiero">
+  <td class="td-num muted">03</td>
+  <td class="company-name">Banco Santander Argentina</td>
+  <td><a class="link-cell" href="https://www.santander.com.ar" target="_blank">santander.com.ar</a><a class="link-cell" href="https://ar.linkedin.com/company/santander-arg" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Banca</span><span class="chip">Finanzas</span></td>
+  <td>CABA (Bouchard 680, Torre Santander)</td>
+  <td><span class="emp-tag">8,500+</span></td>
+  <td>Presencial / Híbrida</td>
+  <td class="motivo-text">Banco multinacional con torre corporativa propia en el microcentro. Infraestructura de comedor existente. Escala ideal para food service integral.</td>
+  <td class="signal-text">Proporciona ticket restaurant a empleados, comedor en torre corporativa. Señales en Glassdoor de almuerzo subsidiado. Programa "Santander+".</td>
+  <td><span class="chip chip-opp">Comedor</span><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Catering</span></td>
+  <td><span class="badge badge-alta">Alta</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Compensaciones y Beneficios</span><span class="contact-li">Buscar "Benefits Santander Argentina"</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">HR Business Partner</span><span class="contact-li">No encontrado</span></td>
+  <td>LinkedIn, Glassdoor, web careers</td>
+  <td class="next-step">Buscar responsable de Compensaciones & Beneficios en LinkedIn. Propuesta de renovación de proveedor de comedor.</td>
+</tr>
+
+<tr data-priority="alta" data-text="bbva banco finanzas">
+  <td class="td-num muted">04</td>
+  <td class="company-name">BBVA Argentina</td>
+  <td><a class="link-cell" href="https://www.bbva.com.ar" target="_blank">bbva.com.ar</a><a class="link-cell" href="https://ar.linkedin.com/company/bbva-argentina" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Banca</span></td>
+  <td>CABA (Reconquista 199)</td>
+  <td><span class="emp-tag">7,000+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Banco top-5 en Argentina con oficinas centrales y red de sucursales. Programa de beneficios estructurado. Sede con múltiples pisos.</td>
+  <td class="signal-text">Programa de beneficios con ticket alimentario, menciones de wellness en RRHH LinkedIn. Participa en rankings GPTW.</td>
+  <td><span class="chip chip-opp">Comedor</span><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Pick Up</span></td>
+  <td><span class="badge badge-alta">Alta</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">People & Culture Manager</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Workplace / Facilities</span><span class="contact-li">No encontrado</span></td>
+  <td>LinkedIn, web oficial, Glassdoor</td>
+  <td class="next-step">Mapear equipo de People en LinkedIn. Presentar propuesta de pick up saludable para sucursales centrales.</td>
+</tr>
+
+<tr data-priority="alta" data-text="banco galicia banca financiero">
+  <td class="td-num muted">05</td>
+  <td class="company-name">Banco Galicia</td>
+  <td><a class="link-cell" href="https://www.bancogalicia.com" target="_blank">bancogalicia.com</a><a class="link-cell" href="https://ar.linkedin.com/company/bancogalicia" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Banca</span></td>
+  <td>CABA (Tte. Gral. J.D. Perón 407)</td>
+  <td><span class="emp-tag">5,500+</span></td>
+  <td>Presencial / Híbrida</td>
+  <td class="motivo-text">Banco privado nacional con campus y edificio corporativo propio. Cultura de beneficios robusta. Participa activamente en rankings de empleador.</td>
+  <td class="signal-text">Comedor propio mencionado en Glassdoor. Beneficios de almuerzo y snacks. Sección "Life at Galicia" activa en LinkedIn.</td>
+  <td><span class="chip chip-opp">Comedor</span><span class="chip chip-opp">Vending</span><span class="chip chip-opp">Coffee</span></td>
+  <td><span class="badge badge-alta">Alta</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Gerente de RRHH / Beneficios</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Facilities Manager</span><span class="contact-li">No encontrado</span></td>
+  <td>LinkedIn, Glassdoor, web careers</td>
+  <td class="next-step">Identificar Gerente de Beneficios. Propuesta específica de renovación o complemento de comedor existente.</td>
+</tr>
+
+<tr data-priority="alta" data-text="banco provincia banca financiero publico">
+  <td class="td-num muted">06</td>
+  <td class="company-name">Banco Provincia de Buenos Aires</td>
+  <td><a class="link-cell" href="https://www.bancoprovincia.com.ar" target="_blank">bancoprovincia.com.ar</a><a class="link-cell" href="https://ar.linkedin.com/company/banco-de-la-provincia-de-buenos-aires" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Banca Pública</span></td>
+  <td>CABA / GBA (Casa Matriz: San Martín 137)</td>
+  <td><span class="emp-tag">10,500+</span></td>
+  <td>Presencial</td>
+  <td class="motivo-text">Mayor banco público de la Provincia con 408 sucursales y una de las plantas de personal más grandes del sistema financiero argentino.</td>
+  <td class="signal-text">Escala masiva garantiza necesidad de food service. Comedor propio en casa matriz verificado. Convenio colectivo incluye beneficios alimentarios.</td>
+  <td><span class="chip chip-opp">Comedor</span><span class="chip chip-opp">Catering</span><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Vending</span></td>
+  <td><span class="badge badge-alta">Alta</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Gerencia de RR.HH.</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Administración / Compras</span><span class="contact-li">No encontrado</span></td>
+  <td>LinkedIn, web oficial, Glassdoor</td>
+  <td class="next-step">Contacto vía área de Procurement/Compras. Proceso licitatorio probable para escala de este cliente.</td>
+</tr>
+
+<tr data-priority="alta" data-text="accenture consultora tecnologia it">
+  <td class="td-num muted">07</td>
+  <td class="company-name">Accenture Argentina</td>
+  <td><a class="link-cell" href="https://www.accenture.com/ar-es" target="_blank">accenture.com/ar</a><a class="link-cell" href="https://ar.linkedin.com/company/accenture" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Consultoría IT</span><span class="chip">Tecnología</span></td>
+  <td>CABA (Della Paolera 265, Catalinas)</td>
+  <td><span class="emp-tag">5,000+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Consultora multinacional con oficinas premium en Catalinas. Fuerte cultura de beneficios y wellness. Política de back-to-office activa post-pandemia.</td>
+  <td class="signal-text">Snacks y café en oficina mencionados en Glassdoor. Programa Wellbeing activo. Área People de Accenture muy visible en LinkedIn.</td>
+  <td><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Vending</span><span class="chip chip-opp">Catering</span></td>
+  <td><span class="badge badge-alta">Alta</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">HR Business Partner / Workplace</span><span class="contact-li">Buscar "Workplace Lead Accenture BA"</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Office Services Manager</span><span class="contact-li">No encontrado</span></td>
+  <td>LinkedIn, Glassdoor, web oficial</td>
+  <td class="next-step">Buscar Office Services Manager o Workplace en LinkedIn. Pitch sobre coffee break premium + vending saludable.</td>
+</tr>
+
+<tr data-priority="alta" data-text="deloitte consultora auditoria">
+  <td class="td-num muted">08</td>
+  <td class="company-name">Deloitte Argentina</td>
+  <td><a class="link-cell" href="https://www2.deloitte.com/ar" target="_blank">deloitte.com/ar</a><a class="link-cell" href="https://ar.linkedin.com/company/deloitte" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Consultoría</span><span class="chip">Auditoría</span></td>
+  <td>CABA (Florida 234)</td>
+  <td><span class="emp-tag">2,500+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Big Four con sede en microcentro. Empleados jóvenes con alta rotación que valoran beneficios. Modelo híbrido con días presenciales marcados.</td>
+  <td class="signal-text">Snacks y café en oficina, menciones en Glassdoor y LinkedIn. Cultura de beneficios de las Big Four.</td>
+  <td><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Pick Up</span><span class="chip chip-opp">Vending</span></td>
+  <td><span class="badge badge-alta">Alta</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Talent / People Manager</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Office Manager</span><span class="contact-li">No encontrado</span></td>
+  <td>LinkedIn, Glassdoor</td>
+  <td class="next-step">Abordar Office Manager. Propuesta de almuerzo pick up para días presenciales de equipo.</td>
+</tr>
+
+<tr data-priority="alta" data-text="pwc consultora auditoria">
+  <td class="td-num muted">09</td>
+  <td class="company-name">PwC Argentina</td>
+  <td><a class="link-cell" href="https://www.pwc.com.ar" target="_blank">pwc.com.ar</a><a class="link-cell" href="https://ar.linkedin.com/company/pwc-argentina" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Consultoría</span><span class="chip">Auditoría</span></td>
+  <td>CABA (Bouchard 557)</td>
+  <td><span class="emp-tag">2,500+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Big Four, oficinas en Catalinas Norte. Perfil similar a Deloitte con fuerte cultura de people & wellbeing.</td>
+  <td class="signal-text">Beneficios de cafetería y snacks mencionados en postulaciones y Glassdoor. People team activo.</td>
+  <td><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Pick Up</span><span class="chip chip-opp">Catering</span></td>
+  <td><span class="badge badge-alta">Alta</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">People & Culture Lead</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Office Manager</span><span class="contact-li">No encontrado</span></td>
+  <td>LinkedIn, Glassdoor</td>
+  <td class="next-step">Pitch conjunto con Deloitte. Misma propuesta de pick up + coffee break premium.</td>
+</tr>
+
+<tr data-priority="alta" data-text="ey ernst young consultora">
+  <td class="td-num muted">10</td>
+  <td class="company-name">EY Argentina</td>
+  <td><a class="link-cell" href="https://www.ey.com/es_ar" target="_blank">ey.com/es_ar</a><a class="link-cell" href="https://ar.linkedin.com/company/ey-argentina" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Consultoría</span><span class="chip">Auditoría</span></td>
+  <td>CABA (25 de Mayo 487)</td>
+  <td><span class="emp-tag">2,000+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Big Four con fuerte programa de beneficios. Certificación GPTW en 2024. Edificio propio en microcentro.</td>
+  <td class="signal-text">GPTW 2024 verificado. Beneficios descritos incluyen cafetería, snacks y wellness. Página "Life at EY" activa.</td>
+  <td><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Vending</span><span class="chip chip-opp">Pick Up</span></td>
+  <td><span class="badge badge-alta">Alta</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Talent & Culture Manager</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Workplace Experience</span><span class="contact-li">No encontrado</span></td>
+  <td>LinkedIn, GPTW, web oficial</td>
+  <td class="next-step">Buscar Workplace Experience en LinkedIn. Las Big Four comparten criterios de compra: agrupar pitch.</td>
+</tr>
+
+<tr data-priority="alta" data-text="unilever consumo masivo bienes consumo">
+  <td class="td-num muted">11</td>
+  <td class="company-name">Unilever Argentina</td>
+  <td><a class="link-cell" href="https://www.unilever.com.ar" target="_blank">unilever.com.ar</a><a class="link-cell" href="https://ar.linkedin.com/company/unilever-argentina" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Consumo masivo</span></td>
+  <td>CABA (Libertador 101, Vicente López)</td>
+  <td><span class="emp-tag">3,000+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Multinacional de consumo masivo con HQ en Buenos Aires. Cultura de beneficios muy desarrollada. Comedor propio histórico en planta y oficinas.</td>
+  <td class="signal-text">Comedor corporativo mencionado en Glassdoor. Política de wellbeing activa. Certificación Top Employer y GPTW.</td>
+  <td><span class="chip chip-opp">Comedor</span><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Catering</span></td>
+  <td><span class="badge badge-alta">Alta</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">HR Director / C&B Manager</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Facilities / Office Services</span><span class="contact-li">No encontrado</span></td>
+  <td>LinkedIn, Glassdoor, web oficial</td>
+  <td class="next-step">Contactar C&B Manager. Propuesta de upgrade de comedor existente o complemento con vending saludable.</td>
+</tr>
+
+<tr data-priority="alta" data-text="telecom telecomunicaciones servicios">
+  <td class="td-num muted">12</td>
+  <td class="company-name">Telecom Argentina</td>
+  <td><a class="link-cell" href="https://www.telecom.com.ar" target="_blank">telecom.com.ar</a><a class="link-cell" href="https://ar.linkedin.com/company/telecom-argentina" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Telecomunicaciones</span></td>
+  <td>CABA (Alicia M. de Justo 50)</td>
+  <td><span class="emp-tag">16,000+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Una de las mayores empresas privadas del país por número de empleados. Torre corporativa propia en Puerto Madero. Fuerte área de RRHH.</td>
+  <td class="signal-text">Comedor propio en torre central. Beneficios mencionados en Glassdoor: ticket alimentario, snacks. Área People & Culture muy activa en LinkedIn.</td>
+  <td><span class="chip chip-opp">Comedor</span><span class="chip chip-opp">Vending</span><span class="chip chip-opp">Coffee</span></td>
+  <td><span class="badge badge-alta">Alta</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Gerente de Beneficios / RRHH</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Facilities Director</span><span class="contact-li">No encontrado</span></td>
+  <td>LinkedIn, Glassdoor</td>
+  <td class="next-step">Mapa de RRHH en LinkedIn. Foco en complementar comedor existente con vending fresco y pick up.</td>
+</tr>
+
+<tr data-priority="alta" data-text="bayer farmaceutico laboratorio">
+  <td class="td-num muted">13</td>
+  <td class="company-name">Bayer Argentina</td>
+  <td><a class="link-cell" href="https://www.bayer.com/ar" target="_blank">bayer.com/ar</a><a class="link-cell" href="https://ar.linkedin.com/company/bayer" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Farmacéutico</span><span class="chip">Agro</span></td>
+  <td>CABA (Munro, Vicente López GBA)</td>
+  <td><span class="emp-tag">2,000+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Multinacional farmacéutica/agro con planta y oficinas en GBA. Fuerte cultura de salud y bienestar coherente con propuesta de FEED.</td>
+  <td class="signal-text">Comedor en planta, coffee stations. Programa de salud y bienestar activo. Menciones en postulaciones laborales.</td>
+  <td><span class="chip chip-opp">Comedor</span><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Catering</span></td>
+  <td><span class="badge badge-alta">Alta</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">HR Manager / Bienestar</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Procurement / Compras</span><span class="contact-li">No encontrado</span></td>
+  <td>LinkedIn, Glassdoor, web oficial</td>
+  <td class="next-step">Pitch alineado a salud corporativa. Bayer valorará propuesta de comida saludable y natural.</td>
+</tr>
+
+<tr data-priority="alta" data-text="naranja x fintech tarjeta credito">
+  <td class="td-num muted">14</td>
+  <td class="company-name">Naranja X</td>
+  <td><a class="link-cell" href="https://www.naranjax.com" target="_blank">naranjax.com</a><a class="link-cell" href="https://ar.linkedin.com/company/naranjax" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Fintech</span></td>
+  <td>CABA (Oficina Palermo) + Córdoba HQ</td>
+  <td><span class="emp-tag">3,000+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Fintech de crecimiento rápido con oficinas en Buenos Aires y cultura de startup. Employer branding muy activo. Empleados jóvenes y cultura de beneficios.</td>
+  <td class="signal-text">Beneficios publicados: snacks, café, espacios recreativos. LinkedIn con contenido de "vida en la empresa". GPTW participante.</td>
+  <td><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Vending</span><span class="chip chip-opp">Pick Up</span></td>
+  <td><span class="badge badge-alta">Alta</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">People Experience Manager</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Office Manager</span><span class="contact-li">No encontrado</span></td>
+  <td>LinkedIn, web careers</td>
+  <td class="next-step">Contactar People Experience Manager en LinkedIn. Propuesta de vending + pick up para oficina Palermo.</td>
+</tr>
+
+<tr data-priority="alta" data-text="grupo clarin medios comunicacion">
+  <td class="td-num muted">15</td>
+  <td class="company-name">Grupo Clarín</td>
+  <td><a class="link-cell" href="https://www.grupoclarin.com" target="_blank">grupoclarin.com</a><a class="link-cell" href="https://ar.linkedin.com/company/grupo-clarin" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Medios</span><span class="chip">Digital</span></td>
+  <td>CABA (Tacuarí 1840, Barracas)</td>
+  <td><span class="emp-tag">5,000+</span></td>
+  <td>Presencial / Híbrida</td>
+  <td class="motivo-text">Mayor grupo de medios del país. Campus propio en Barracas con múltiples edificios. Turnos rotativos que requieren food service en horarios extendidos.</td>
+  <td class="signal-text">Comedor propio mencionado en Glassdoor y LinkedIn. Turnos 24/7 para área de noticias. Cultura corporativa establecida.</td>
+  <td><span class="chip chip-opp">Comedor</span><span class="chip chip-opp">Vending</span><span class="chip chip-opp">Coffee</span></td>
+  <td><span class="badge badge-alta">Alta</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Gerencia RRHH / Admin</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Jefe de Facilities</span><span class="contact-li">No encontrado</span></td>
+  <td>LinkedIn, Glassdoor</td>
+  <td class="next-step">Contactar Facilities o Admin. Vending 24/7 es solución diferencial para turnos rotativos.</td>
+</tr>
+
+<tr data-priority="alta" data-text="molinos rio de la plata alimentos consumo masivo">
+  <td class="td-num muted">16</td>
+  <td class="company-name">Molinos Río de la Plata</td>
+  <td><a class="link-cell" href="https://www.molinos.com.ar" target="_blank">molinos.com.ar</a><a class="link-cell" href="https://ar.linkedin.com/company/molinos-rio-de-la-plata" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Alimentos</span><span class="chip">Consumo masivo</span></td>
+  <td>CABA (Pte. Roque Sáenz Peña 832)</td>
+  <td><span class="emp-tag">3,500+</span></td>
+  <td>Presencial / Híbrida</td>
+  <td class="motivo-text">Empresa de alimentos nacional con HQ en CABA y plantas productivas. Cultura corporativa sólida. Coherencia natural con propuesta alimentaria de FEED.</td>
+  <td class="signal-text">Comedor propio y coffee stations en sede. Programa de beneficios tradicional. Menciones en LinkedIn de beneficios gastronómicos.</td>
+  <td><span class="chip chip-opp">Comedor</span><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Catering</span></td>
+  <td><span class="badge badge-alta">Alta</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">RRHH / Compensaciones</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Gerencia Admin / Compras</span><span class="contact-li">No encontrado</span></td>
+  <td>LinkedIn, Glassdoor</td>
+  <td class="next-step">Pitch de innovación gastronómica: empresa de alimentos que innova también en su comedor interno.</td>
+</tr>
+
+<!-- ───────── MEDIA PRIORIDAD ───────── -->
+
+<tr data-priority="media" data-text="ibm tecnologia consultora">
+  <td class="td-num muted">17</td>
+  <td class="company-name">IBM Argentina</td>
+  <td><a class="link-cell" href="https://www.ibm.com/ar-es" target="_blank">ibm.com/ar-es</a><a class="link-cell" href="https://ar.linkedin.com/company/ibm" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Tecnología</span></td>
+  <td>CABA (Ing. Butty 240, Catalinas)</td>
+  <td><span class="emp-tag">2,000+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">IBM tiene política de regreso a oficina desde 2023. Empleados senior que valoran almuerzos de calidad. Sede en Catalinas Norte.</td>
+  <td class="signal-text">Señales mixtas en Glassdoor: algunos beneficios de cafetería, ticket alimentario. Sin evidencia clara de comedor propio.</td>
+  <td><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Pick Up</span><span class="chip chip-opp">Vending</span></td>
+  <td><span class="badge badge-media">Media</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">HR Manager Argentina</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn, Glassdoor</td>
+  <td class="next-step">Validar si tienen comedor o no. Si no, propuesta de pick up y vending para días presenciales.</td>
+</tr>
+
+<tr data-priority="media" data-text="oracle tecnologia software">
+  <td class="td-num muted">18</td>
+  <td class="company-name">Oracle Argentina</td>
+  <td><a class="link-cell" href="https://www.oracle.com/ar" target="_blank">oracle.com/ar</a><a class="link-cell" href="https://ar.linkedin.com/company/oracle" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Tecnología</span><span class="chip">Software</span></td>
+  <td>CABA (Alem 928)</td>
+  <td><span class="emp-tag">1,200+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Multinacional tech con oficinas premium. Back-to-office activo. Empleados con poder adquisitivo alto que valoran beneficios de calidad.</td>
+  <td class="signal-text">Snacks y café mencionados en openqube.io y Glassdoor. Perfil de beneficios típico de multinacional tech.</td>
+  <td><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Vending</span><span class="chip chip-opp">Pick Up</span></td>
+  <td><span class="badge badge-media">Media</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">People & Culture Manager</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn, openqube.io</td>
+  <td class="next-step">Contactar People Manager. Propuesta de coffee break premium como señal de cultura.</td>
+</tr>
+
+<tr data-priority="media" data-text="microsoft tecnologia software">
+  <td class="td-num muted">19</td>
+  <td class="company-name">Microsoft Argentina</td>
+  <td><a class="link-cell" href="https://www.microsoft.com/es-ar" target="_blank">microsoft.com/es-ar</a><a class="link-cell" href="https://ar.linkedin.com/company/microsoft" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Tecnología</span></td>
+  <td>CABA (Della Paolera 299)</td>
+  <td><span class="emp-tag">500+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Oficinas en Catalinas con modelo híbrido. Cultura de beneficios de empresa de tecnología global. Renovación de espacio de trabajo en 2023.</td>
+  <td class="signal-text">Snacks y café gratuitos en oficina mencionados en LinkedIn y Glassdoor. Wellness activo.</td>
+  <td><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Vending</span></td>
+  <td><span class="badge badge-media">Media</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Workplace Experience Lead</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn, Glassdoor</td>
+  <td class="next-step">Buscar Workplace Experience Manager en LinkedIn Argentina.</td>
+</tr>
+
+<tr data-priority="media" data-text="sap tecnologia software erp">
+  <td class="td-num muted">20</td>
+  <td class="company-name">SAP Argentina</td>
+  <td><a class="link-cell" href="https://www.sap.com/argentina" target="_blank">sap.com/argentina</a><a class="link-cell" href="https://ar.linkedin.com/company/sap" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Tecnología</span><span class="chip">Software ERP</span></td>
+  <td>CABA (Olga Cossettini 240)</td>
+  <td><span class="emp-tag">800+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Oficinas en Puerto Madero. Cultura alemana de beneficios formales. Empleados de alta seniority que valoran almuerzos de calidad.</td>
+  <td class="signal-text">Café y snacks en oficina. Ticket alimentario. Glassdoor menciona beneficios de food sin detallar.</td>
+  <td><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Pick Up</span></td>
+  <td><span class="badge badge-media">Media</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">HR Manager / C&B</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn, Glassdoor</td>
+  <td class="next-step">Contactar HR Manager. Pitch de pick up con variedad de almuerzos para días de oficina.</td>
+</tr>
+
+<tr data-priority="media" data-text="pfizer farmaceutico laboratorio">
+  <td class="td-num muted">21</td>
+  <td class="company-name">Pfizer Argentina</td>
+  <td><a class="link-cell" href="https://www.pfizer.com.ar" target="_blank">pfizer.com.ar</a><a class="link-cell" href="https://ar.linkedin.com/company/pfizer" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Farmacéutico</span></td>
+  <td>CABA (Av. del Libertador 7202)</td>
+  <td><span class="emp-tag">1,000+</span></td>
+  <td>Presencial / Híbrida</td>
+  <td class="motivo-text">Multinacional farmacéutica con edificio propio sobre Libertador. Cultura de salud corporativa alineada al pitch de FEED.</td>
+  <td class="signal-text">Beneficios de bienestar y salud activos. Cafetería en edificio. Top Employer certificado.</td>
+  <td><span class="chip chip-opp">Comedor</span><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Catering</span></td>
+  <td><span class="badge badge-media">Media</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">HR Director / Bienestar</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn, Top Employer, web oficial</td>
+  <td class="next-step">Alinear propuesta a pilares de salud corporativa. Comida saludable como beneficio de bienestar.</td>
+</tr>
+
+<tr data-priority="media" data-text="roche farmaceutico laboratorio">
+  <td class="td-num muted">22</td>
+  <td class="company-name">Roche Argentina</td>
+  <td><a class="link-cell" href="https://www.roche.com.ar" target="_blank">roche.com.ar</a><a class="link-cell" href="https://ar.linkedin.com/company/roche" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Farmacéutico</span></td>
+  <td>CABA (Av. del Libertador 4925)</td>
+  <td><span class="emp-tag">800+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Laboratorio multinacional con sede sobre Libertador. Cultura de beneficios suiza. Empleados científicos y corporativos.</td>
+  <td class="signal-text">Cafetería y snacks en sede. Programa de wellbeing activo. Top Employer certificado varios años.</td>
+  <td><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Pick Up</span><span class="chip chip-opp">Catering</span></td>
+  <td><span class="badge badge-media">Media</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">People & Culture / C&B</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn, Top Employer</td>
+  <td class="next-step">Pitch de comida saludable. Roche valora alineación entre beneficios y salud de empleados.</td>
+</tr>
+
+<tr data-priority="media" data-text="kpmg consultora auditoria">
+  <td class="td-num muted">23</td>
+  <td class="company-name">KPMG Argentina</td>
+  <td><a class="link-cell" href="https://home.kpmg/ar/es/home.html" target="_blank">kpmg.com/ar</a><a class="link-cell" href="https://ar.linkedin.com/company/kpmg-argentina" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Consultoría</span><span class="chip">Auditoría</span></td>
+  <td>CABA (Bouchard 710)</td>
+  <td><span class="emp-tag">1,500+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Cuarto integrante de las Big Four. Mismo perfil de beneficios que Deloitte/PwC/EY. Oportunidad de pitch consolidado para todas las Big Four.</td>
+  <td class="signal-text">Café y snacks en oficina mencionados en Glassdoor. Ticket alimentario.</td>
+  <td><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Pick Up</span></td>
+  <td><span class="badge badge-media">Media</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">HR Manager / Office Admin</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn, Glassdoor</td>
+  <td class="next-step">Completar el cuarteto Big Four con KPMG. Pitch de ecosistema de almuerzos corporativos.</td>
+</tr>
+
+<tr data-priority="media" data-text="ualá fintech tecnologia">
+  <td class="td-num muted">24</td>
+  <td class="company-name">Ualá</td>
+  <td><a class="link-cell" href="https://www.uala.com.ar" target="_blank">uala.com.ar</a><a class="link-cell" href="https://ar.linkedin.com/company/uala" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Fintech</span></td>
+  <td>CABA (Palermo)</td>
+  <td><span class="emp-tag">1,000+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Unicornio fintech argentino con crecimiento acelerado. Cultura tech startup con beneficios como herramienta de retención de talento.</td>
+  <td class="signal-text">Snacks, café, espacios recreativos mencionados en postulaciones. Cultura de startup con fuerte employer branding.</td>
+  <td><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Vending</span><span class="chip chip-opp">Pick Up</span></td>
+  <td><span class="badge badge-media">Media</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">People Operations / HR</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn, web careers</td>
+  <td class="next-step">Contactar People Ops. Pitch de vending y pick up como beneficio de startup escalable.</td>
+</tr>
+
+<tr data-priority="media" data-text="zurich seguros aseguradoras">
+  <td class="td-num muted">25</td>
+  <td class="company-name">Zurich Seguros Argentina</td>
+  <td><a class="link-cell" href="https://www.zurich.com.ar" target="_blank">zurich.com.ar</a><a class="link-cell" href="https://ar.linkedin.com/company/zurich-argentina" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Seguros</span></td>
+  <td>CABA (San Martín 764)</td>
+  <td><span class="emp-tag">500+</span></td>
+  <td>Presencial / Híbrida</td>
+  <td class="motivo-text">Aseguradora multinacional suiza. Cultura de beneficios europeos. Edificio corporativo propio en microcentro.</td>
+  <td class="signal-text">Ticket alimentario y café mencionados. Sin señales claras de comedor propio. GPTW participante.</td>
+  <td><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Pick Up</span><span class="chip chip-opp">Catering</span></td>
+  <td><span class="badge badge-media">Media</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">RRHH / C&B Manager</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn, GPTW</td>
+  <td class="next-step">Prospección inicial para validar si tienen proveedor de food. Oportunidad de catering corporativo.</td>
+</tr>
+
+<tr data-priority="media" data-text="grupo sura seguros finanzas">
+  <td class="td-num muted">26</td>
+  <td class="company-name">Grupo SURA Argentina</td>
+  <td><a class="link-cell" href="https://www.segurossura.com.ar" target="_blank">segurossura.com.ar</a><a class="link-cell" href="https://ar.linkedin.com/company/grupo-sura-argentina" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Seguros</span><span class="chip">Inversiones</span></td>
+  <td>CABA (Maipú 1210)</td>
+  <td><span class="emp-tag">500+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Grupo financiero colombiano con presencia en Argentina. Perfil de beneficios de empresa regional con estándares internacionales.</td>
+  <td class="signal-text">Beneficios gastronómicos no detallados públicamente. LinkedIn activo con contenido de cultura.</td>
+  <td><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Pick Up</span></td>
+  <td><span class="badge badge-media">Media</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">People & Culture</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn</td>
+  <td class="next-step">Validar presencialidad y tamaño de oficina antes de avanzar.</td>
+</tr>
+
+<tr data-priority="media" data-text="irsa real estate inmobiliaria">
+  <td class="td-num muted">27</td>
+  <td class="company-name">IRSA Propiedades Comerciales</td>
+  <td><a class="link-cell" href="https://www.irsa.com.ar" target="_blank">irsa.com.ar</a><a class="link-cell" href="https://ar.linkedin.com/company/irsa" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Real Estate</span></td>
+  <td>CABA (Moreno 877)</td>
+  <td><span class="emp-tag">500+</span></td>
+  <td>Presencial</td>
+  <td class="motivo-text">Holding inmobiliario que opera shoppings, oficinas y hoteles. Alta presencialidad. Empleados administrativos y operativos. También posible canal B2B (proveer a sus inquilinos).</td>
+  <td class="signal-text">Comedor para empleados mencionado. Potencial doble: cliente directo y canal a otras empresas en sus edificios.</td>
+  <td><span class="chip chip-opp">Comedor</span><span class="chip chip-opp">Vending</span><span class="chip chip-opp">Coffee</span></td>
+  <td><span class="badge badge-media">Media</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">RRHH / Facilities</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn, web oficial</td>
+  <td class="next-step">Explorar tanto el ángulo de cliente directo como el de partnerships para sus edificios de oficinas.</td>
+</tr>
+
+<tr data-priority="media" data-text="falabella retail tiendas">
+  <td class="td-num muted">28</td>
+  <td class="company-name">Falabella Argentina</td>
+  <td><a class="link-cell" href="https://www.falabella.com.ar" target="_blank">falabella.com.ar</a><a class="link-cell" href="https://ar.linkedin.com/company/falabella-argentina" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Retail</span></td>
+  <td>CABA / GBA (múltiples sedes)</td>
+  <td><span class="emp-tag">5,000+</span></td>
+  <td>Presencial</td>
+  <td class="motivo-text">Gran cadena retail con muchos empleados presenciales. Áreas corporativas y de tienda. Necesidad de food service para empleados de piso y backoffice.</td>
+  <td class="signal-text">Sin señales claras de beneficios premium. Ticket alimentario estándar. Oportunidad en oficinas corporativas.</td>
+  <td><span class="chip chip-opp">Vending</span><span class="chip chip-opp">Pick Up</span></td>
+  <td><span class="badge badge-media">Media</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">HR / Beneficios</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn</td>
+  <td class="next-step">Foco en sede corporativa (no tiendas). Validar presencialidad del equipo de management.</td>
+</tr>
+
+<tr data-priority="media" data-text="dhl logistica mensajeria transporte">
+  <td class="td-num muted">29</td>
+  <td class="company-name">DHL Argentina</td>
+  <td><a class="link-cell" href="https://www.dhl.com/ar-es" target="_blank">dhl.com/ar</a><a class="link-cell" href="https://ar.linkedin.com/company/dhl" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Logística</span></td>
+  <td>GBA (Hurlingham, Zona Oeste)</td>
+  <td><span class="emp-tag">2,000+</span></td>
+  <td>Presencial</td>
+  <td class="motivo-text">Logística global con operaciones 24/7 en GBA. Alta presencialidad de operarios y administrativos. Depósitos y oficinas centrales.</td>
+  <td class="signal-text">Comedor de empleados en depósito central. Ticket alimentario. Trabajo presencial 100% en operaciones.</td>
+  <td><span class="chip chip-opp">Comedor</span><span class="chip chip-opp">Vending</span></td>
+  <td><span class="badge badge-media">Media</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">RRHH / Admin Operaciones</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn, web oficial</td>
+  <td class="next-step">Contactar RRHH en Hurlingham. Propuesta de vending 24/7 para turnos operativos.</td>
+</tr>
+
+<!-- ───────── BAJA PRIORIDAD ───────── -->
+
+<tr data-priority="baja" data-text="google tecnologia">
+  <td class="td-num muted">30</td>
+  <td class="company-name">Google Argentina</td>
+  <td><a class="link-cell" href="https://about.google/locations/buenos-aires" target="_blank">google.com</a><a class="link-cell" href="https://ar.linkedin.com/company/google" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Tecnología</span></td>
+  <td>CABA (Ing. Butty 275, Catalinas)</td>
+  <td><span class="emp-tag">300+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Oficina de Google con equipo relativamente pequeño para el estándar local. Comida gratuita es un estándar global de Google que puede estar cubierto internamente.</td>
+  <td class="signal-text">Google es conocido por ofrecer comidas gratis en sus cafeterías. Probable que esté cubierto por solución propia o proveedor premium externo.</td>
+  <td><span class="chip chip-opp">Catering</span><span class="chip chip-opp">Coffee</span></td>
+  <td><span class="badge badge-baja">Baja</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Workplace Manager</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn, web oficial</td>
+  <td class="next-step">Investigar si tienen proveedor actual. Solo avanzar si hay señal de cambio o crecimiento de equipo local.</td>
+</tr>
+
+<tr data-priority="baja" data-text="wework coworking espacios oficina">
+  <td class="td-num muted">31</td>
+  <td class="company-name">WeWork Argentina</td>
+  <td><a class="link-cell" href="https://www.wework.com/es-LA/l/buenos-aires--AR" target="_blank">wework.com/ar</a><a class="link-cell" href="https://ar.linkedin.com/company/wework" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Coworking</span><span class="chip">Real Estate</span></td>
+  <td>CABA (múltiples sedes)</td>
+  <td><span class="emp-tag">200+</span></td>
+  <td>Presencial</td>
+  <td class="motivo-text">Operador de coworkings con staff propio + miles de miembros. Oportunidad de proveer a sus espacios como canal de distribución, no solo como cliente directo.</td>
+  <td class="signal-text">Café en espacios como servicio estándar. Sin evidencia de food service premium. Modelo B2B2C posible.</td>
+  <td><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Vending</span></td>
+  <td><span class="badge badge-baja">Baja</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Country Manager / Operations</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn, web oficial</td>
+  <td class="next-step">Evaluar modelo de partnership (FEED como proveedor de WeWork para sus miembros). Conversación estratégica.</td>
+</tr>
+
+<tr data-priority="baja" data-text="novartis farmaceutico laboratorio">
+  <td class="td-num muted">32</td>
+  <td class="company-name">Novartis Argentina</td>
+  <td><a class="link-cell" href="https://www.novartis.com.ar" target="_blank">novartis.com.ar</a><a class="link-cell" href="https://ar.linkedin.com/company/novartis" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Farmacéutico</span></td>
+  <td>CABA (Av. Libertador 3880)</td>
+  <td><span class="emp-tag">800+</span></td>
+  <td>Híbrida</td>
+  <td class="motivo-text">Laboratorio multinacional con foco en innovación en salud. Cultura de beneficios suiza. Planta industrial en GBA aparte de oficinas.</td>
+  <td class="signal-text">Sin señales claras de beneficios gastronómicos en fuentes públicas. Cafetería probablemente cubierta.</td>
+  <td><span class="chip chip-opp">Coffee</span><span class="chip chip-opp">Catering</span></td>
+  <td><span class="badge badge-baja">Baja</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">HR Manager</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn</td>
+  <td class="next-step">Validar proveedor actual. Solo avanzar si hay proceso de renovación de contrato o nuevo espacio.</td>
+</tr>
+
+<tr data-priority="baja" data-text="cencosud retail supermercado">
+  <td class="td-num muted">33</td>
+  <td class="company-name">Cencosud Argentina</td>
+  <td><a class="link-cell" href="https://www.cencosud.com.ar" target="_blank">cencosud.com.ar</a><a class="link-cell" href="https://ar.linkedin.com/company/cencosud" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Retail</span><span class="chip">Supermercados</span></td>
+  <td>CABA (Finochietto 1221, La Boca)</td>
+  <td><span class="emp-tag">10,000+</span></td>
+  <td>Presencial</td>
+  <td class="motivo-text">Mayor retailer del país. Sede corporativa con capacidad para food service. Cultura más tradicional en beneficios.</td>
+  <td class="signal-text">Sin señales claras de beneficios gastronómicos premium. El perfil es más transaccional. Oportunidad en sede corporativa si no en tiendas.</td>
+  <td><span class="chip chip-opp">Comedor</span><span class="chip chip-opp">Vending</span></td>
+  <td><span class="badge badge-baja">Baja</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">Gerencia de RRHH</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn</td>
+  <td class="next-step">Baja prioridad salvo señal de modernización de beneficios. Foco solo en sede corporativa.</td>
+</tr>
+
+<tr data-priority="baja" data-text="arcor alimentos consumo masivo">
+  <td class="td-num muted">34</td>
+  <td class="company-name">Arcor (Oficina Buenos Aires)</td>
+  <td><a class="link-cell" href="https://www.arcor.com" target="_blank">arcor.com</a><a class="link-cell" href="https://ar.linkedin.com/company/arcor" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Alimentos</span><span class="chip">Consumo masivo</span></td>
+  <td>CABA (Humboldt 2800, Palermo)</td>
+  <td><span class="emp-tag">3,000+ (CABA)</span></td>
+  <td>Presencial / Híbrida</td>
+  <td class="motivo-text">HQ en Córdoba, pero oficinas administrativas significativas en CABA. Empresa de alimentos con comedor propio histórico. Cultura corporativa establecida.</td>
+  <td class="signal-text">Comedor propio probable (empresa de alimentos). Sin evidencia pública específica de la sede de CABA.</td>
+  <td><span class="chip chip-opp">Comedor</span><span class="chip chip-opp">Coffee</span></td>
+  <td><span class="badge badge-baja">Baja</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">RRHH Buenos Aires</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn</td>
+  <td class="next-step">Validar tamaño real de oficina en CABA y si el comedor está cubierto por solución propia.</td>
+</tr>
+
+<tr data-priority="baja" data-text="infobae medios comunicacion digital">
+  <td class="td-num muted">35</td>
+  <td class="company-name">Infobae</td>
+  <td><a class="link-cell" href="https://www.infobae.com" target="_blank">infobae.com</a><a class="link-cell" href="https://ar.linkedin.com/company/infobae" target="_blank">LinkedIn ↗</a></td>
+  <td><span class="chip">Medios</span><span class="chip">Digital</span></td>
+  <td>CABA (Río de Janeiro 130, Balvanera)</td>
+  <td><span class="emp-tag">500+</span></td>
+  <td>Presencial</td>
+  <td class="motivo-text">Mayor portal de noticias en español de LatAm. Turnos 24/7, alta presencialidad. Sede en Balvanera con necesidad de food service continuo.</td>
+  <td class="signal-text">Sin señales públicas de beneficios gastronómicos premium. Turnos rotativos hacen que el vending sea relevante.</td>
+  <td><span class="chip chip-opp">Vending</span><span class="chip chip-opp">Pick Up</span></td>
+  <td><span class="badge badge-baja">Baja</span></td>
+  <td class="contact-block"><span class="contact-name">No encontrado</span><span class="contact-role">RRHH / Admin</span><span class="contact-li">No encontrado</span></td>
+  <td class="contact-block muted">No encontrado</td>
+  <td>LinkedIn</td>
+  <td class="next-step">Vending 24/7 puede ser el ángulo de entrada para medios con turnos. Validar interés en beneficios premium.</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<footer class="site-footer">
+  Base generada el 24 de junio de 2026 · Fuentes: LinkedIn, Glassdoor, sitios oficiales, GPTW, openqube.io · Los datos de contacto individuales no están verificados; buscar en LinkedIn antes de contactar. · Solo armar base — no contactar aún.
+</footer>
+
+<script>
+  // Filter buttons
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const rows = document.querySelectorAll('#leadsTable tbody tr');
+  const searchBox = document.getElementById('searchBox');
+  const kpiTotal = document.getElementById('kpi-total');
+  const kpiAlta  = document.getElementById('kpi-alta');
+  const kpiMedia = document.getElementById('kpi-media');
+  const kpiBaja  = document.getElementById('kpi-baja');
+
+  let currentFilter = 'all';
+  let currentSearch = '';
+
+  function applyFilters() {
+    let total = 0, alta = 0, media = 0, baja = 0;
+    rows.forEach(row => {
+      const p = row.dataset.priority;
+      const t = (row.dataset.text || '') + ' ' + row.textContent.toLowerCase();
+      const matchFilter = currentFilter === 'all' || p === currentFilter;
+      const matchSearch = !currentSearch || t.includes(currentSearch);
+      const show = matchFilter && matchSearch;
+      row.classList.toggle('hidden', !show);
+      if (show) {
+        total++;
+        if (p === 'alta') alta++;
+        else if (p === 'media') media++;
+        else baja++;
+      }
+    });
+    kpiTotal.textContent = total;
+    kpiAlta.textContent  = alta;
+    kpiMedia.textContent = media;
+    kpiBaja.textContent  = baja;
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  searchBox.addEventListener('input', () => {
+    currentSearch = searchBox.value.toLowerCase().trim();
+    applyFilters();
+  });
+</script>
